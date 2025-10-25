@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Capital Plus+</title>
+  <meta name="description" content="Capital Plus+ - Android app. Age restricted (18+). Download APK." />
+  <style>
+    :root{
+      --accent:#00ffcc;
+      --bg:#0b0b0b;
+      --muted:#bfc7c7;
+      --btn-text:#000;
+      --radius:28px;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{
+      background:linear-gradient(180deg,#050505 0%, var(--bg) 100%);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+      text-align:center;
+    }
+    .logo {
+      width:86px;height:86px;border-radius:16px;margin:0 auto 14px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent),#00a78f);
+      color:var(--btn-text); font-weight:700; font-size:24px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.5);
+    }
+    h1{margin:6px 0 6px;font-size:22px;letter-spacing:0.6px;color:var(--accent);}
+    p.lead{margin:0 0 20px;color:var(--muted);line-height:1.45;}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+    button, a.button {
+      background:var(--accent);
+      color:var(--btn-text);
+      border:none;
+      padding:12px 20px;
+      border-radius:var(--radius);
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:160px;
+    }
+    a.button.secondary{
+      background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06);
+      min-width:120px;
+    }
+    .note{font-size:13px;color:var(--muted);margin-top:16px;}
+    /* download panel hidden until user confirms age */
+    #downloadSection{display:none;margin-top:18px;}
+    .small{font-size:13px;color:var(--muted);margin-top:12px;}
+    footer{margin-top:18px;font-size:12px;color:#7e8b8b;}
+    @media (max-width:420px){
+      .card{padding:18px;}
+      h1{font-size:20px;}
+      .logo{width:72px;height:72px;font-size:20px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="pageTitle">
+    <div class="logo">CP+</div>
+    <h1 id="pageTitle">Capital Plus+</h1>
+    <p class="lead">This app is intended for adult users only. By clicking <strong>Enter</strong> you confirm you are 18 years or older.</p>
+
+    <div id="gate" class="actions" aria-hidden="false">
+      <button id="enterBtn" type="button">Enter (18+)</button>
+      <a class="button secondary" id="leaveBtn" href="https://www.google.com" target="_blank" rel="noopener">Leave</a>
+    </div>
+
+    <div id="downloadSection" aria-hidden="true">
+      <p class="small">Thank you — download the Android APK below. Make sure to allow installs from unknown sources on your device if needed.</p>
+      <!-- Replace YOUR_DOWNLOAD_LINK_HERE with your APK direct link -->
+      <a class="button" id="downloadBtn" href="YOUR_DOWNLOAD_LINK_HERE" rel="noopener" target="_blank">Download APK</a>
+      <div class="note">Only for Android devices. No explicit content is shown on this page.</div>
+    </div>
+
+    <div class="small">If the download doesn't start, long-press the button and open in a new tab.</div>
+    <footer>© <span id="year"></span> Capital Plus+</footer>
+  </div>
+
+  <script>
+    // Basic age-gate behaviour (no cookies required)
+    const enterBtn = document.getElementById('enterBtn');
+    const leaveBtn = document.getElementById('leaveBtn');
+    const gate = document.getElementById('gate');
+    const dl = document.getElementById('downloadSection');
+    const yearSpan = document.getElementById('year');
+    yearSpan.textContent = new Date().getFullYear();
+
+    enterBtn.addEventListener('click', ()=> {
+      // hide gate, show download
+      gate.style.display = 'none';
+      dl.style.display = 'block';
+      gate.setAttribute('aria-hidden','true');
+      dl.setAttribute('aria-hidden','false');
+      // store small flag in session so reload keeps download visible during session
+      try{ sessionStorage.setItem('capital_plus_entered','1'); }catch(e){}
+    });
+
+    // If session already has entered, show download
+    try{
+      if(sessionStorage.getItem('capital_plus_entered') === '1'){
+        gate.style.display='none';
+        dl.style.display='block';
+        gate.setAttribute('aria-hidden','true');
+        dl.setAttribute('aria-hidden','false');
+      }
+    }catch(e){ /* ignore */ }
+
+    // optional: prevent right-click download for direct users (not security, just UX)
+    document.getElementById('downloadBtn').addEventListener('contextmenu', function(e){
+      // allow default - this is just a placeholder if you want to show message
+    });
+  </script>
+</body>
+</html>
